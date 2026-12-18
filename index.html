@@ -650,6 +650,13 @@ html[data-v="2"] #view{padding-top:10px}
 
 .sft .s2{display:block;font-size:11px;color:var(--mute)}.sft tr.tot td{border-top:1.5px solid var(--line);background:var(--card2)}.sft td{vertical-align:top}
 
+.k5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1200px){.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.k5{grid-template-columns:1fr 1fr}}
+.mvt td{vertical-align:top}.mvl{display:flex;flex-wrap:wrap;gap:4px 6px;max-width:420px}.mvl span{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}.mvl b{font-family:var(--mono);font-weight:600}.mvl .bse{color:var(--mute);background:none;border-style:dashed}
+.nrm{display:flex;flex-direction:column;gap:6px}.nrm>div{padding:9px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}.nrm .nh{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.nrm .nh span{color:var(--mute);font-size:12.5px}.nrm>div>span{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.ivt input{width:86px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--inp);padding:0 8px;text-align:right;font:500 13px var(--mono);color:var(--ink);outline:0}.ivt input:focus{border-color:var(--acc-t)}
+.ivt tr.dif td{background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.ivs{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:13.5px}
+
 /* ===== Этап 6: обзор по периодам ===== */
 .k6{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:1300px){.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -991,11 +998,11 @@ const NAV = [
   ['Работа', [['dash', 'home', 'Обзор'], ['leads', 'chat', 'WhatsApp-заявки', 14, 'wa'], ['cal', 'cal', 'Расписание']]],
   ['Клиенты', [['pts', 'user', 'База пациентов'], ['loyal', 'percent', 'Скидки и лояльность']]],
   ['Врачи', [['docs', 'users', 'Врачи']]],
-  ['Деньги', [['ads', 'target', 'Сквозная аналитика'], ['load', 'clock', 'Загрузка и неявки'], ['fin', 'wallet', 'Финансы'], ['pays', 'card', 'Оплаты'], ['buy', 'box', 'Закупки']]]
+  ['Деньги', [['ads', 'target', 'Сквозная аналитика'], ['load', 'clock', 'Загрузка и неявки'], ['fin', 'wallet', 'Финансы'], ['pays', 'card', 'Оплаты'], ['buy', 'box', 'Склад и закупки']]]
 ];
-const ANAV = [['Работа', [['leads', 'chat', 'WhatsApp-заявки', 14, 'wa'], ['cal', 'cal', 'Расписание'], ['load', 'clock', 'Загрузка'], ['pts', 'user', 'Пациенты'], ['pays', 'card', 'Оплаты']]]];
+const ANAV = [['Работа', [['leads', 'chat', 'WhatsApp-заявки', 14, 'wa'], ['cal', 'cal', 'Расписание'], ['load', 'clock', 'Загрузка'], ['pts', 'user', 'Пациенты'], ['pays', 'card', 'Оплаты'], ['buy', 'box', 'Склад']]]];
 const DNAV = [['Мой кабинет', [['doctor', 'steth', 'Сегодня', 1, 'wa'], ['cal', 'cal', 'Моё расписание'], ['pts', 'user', 'Мои пациенты']]], ['Деньги', [['earn', 'wallet', 'Мой заработок']]]];
-const TITLE = { load: 'Загрузка и неявки', loyal: 'Скидки и лояльность', dash: 'Обзор', leads: 'Заявки', cal: 'Расписание', pts: 'Пациенты', patient: 'Карточка пациента', ads: 'Аналитика', fin: 'Финансы', pays: 'Оплаты', buy: 'Закупки', docs: 'Врачи', doctor: 'Кабинет врача', earn: 'Мой заработок' };
+const TITLE = { load: 'Загрузка и неявки', loyal: 'Скидки и лояльность', dash: 'Обзор', leads: 'Заявки', cal: 'Расписание', pts: 'Пациенты', patient: 'Карточка пациента', ads: 'Аналитика', fin: 'Финансы', pays: 'Оплаты', buy: 'Склад и закупки', docs: 'Врачи', doctor: 'Кабинет врача', earn: 'Мой заработок' };
 const href = v => `#v${S.v}-${v}`;
 const desk = () => S.role === 'adm'; // запись и оплаты — только администратор
 
@@ -1009,7 +1016,7 @@ function side() {
     <div style="height:18px"></div>
     <div class="me"><div class="ava sm" style="--k:var(--${doc ? 'c2' : 'c1'})">${doc ? 'ЕЖ' : 'СА'}</div><div><b>${doc ? 'Ерлан Жумабаев' : 'Сауле Амирова'}</b><span>${doc ? 'Врач · свой кабинет' : 'Администратор'}</span></div></div>`;
 }
-const GDESC = { load: 'Пустые окна, неявки, лист ожидания', pts: 'Все пациенты, постоянные клиенты, история', loyal: 'Уровни скидок, акции, возврат пациентов', ads: 'Окупаемость рекламы и креативов', fin: 'Выручка, расходы, чистая прибыль', pays: 'Kaspi, рассрочки, наличные, переводы', buy: 'Материалы и инструменты', docs: 'Пациенты и заработок врачей', doctor: 'Как систему видит врач' };
+const GDESC = { load: 'Пустые окна, неявки, лист ожидания', pts: 'Все пациенты, постоянные клиенты, история', loyal: 'Уровни скидок, акции, возврат пациентов', ads: 'Окупаемость рекламы и креативов', fin: 'Выручка, расходы, чистая прибыль', pays: 'Kaspi, рассрочки, наличные, переводы', buy: 'Остатки, списания, инвентаризация', docs: 'Пациенты и заработок врачей', doctor: 'Как систему видит врач' };
 const navIt = ([id, i, t, c, x]) => `<a class="${S.view === id ? 'on' : ''}" href="${x === 'soon' ? '#' : href(id)}" data-soon="${x === 'soon' ? id : ''}">${t === 'WhatsApp-заявки' ? 'Заявки' : t}${c ? `<span class="cnt wa">${c}</span>` : x === 'soon' ? '<span class="soon">этап 2</span>' : ''}</a>`;
 function topNav() {
   if (docMode()) return DNAV.flatMap(g => g[1]).map(navIt).join('');
@@ -1862,7 +1869,7 @@ function apDlg(e, idx) {
     ${e.st === 'cx' ? `<div class="warnbox" style="margin-top:12px">${ic('alert', 17)}<span>Причина отмены: ${e.why}</span></div>` : ''}
     ${e.st === 'ns' ? `<div class="warnbox" style="margin-top:12px">${ic('alert', 17)}<span>Пациент не пришёл и не предупредил. Ему ушло сообщение в WhatsApp с предложением перезаписаться, окно видно в «Загрузке».</span></div>` : ''}
     ${late ? `<div class="warnbox" style="margin-top:12px">${ic('clock', 17)}<span>Приём должен был начаться в ${hm(e.s)}. ${desk() ? 'Отметьте, пришёл ли пациент — неявки считаются в отчёте «Загрузка и неявки».' : 'Администратор отметит, пришёл ли пациент.'}</span></div>` : ''}
-    <div class="ft">${desk() && late ? `<button class="btn danger" data-ns="${idx}">${ic('x', 15)} Не пришёл</button><button class="btn" data-arr="${idx}">${ic('check', 15)} Пришёл</button>` : ''}${desk() && act && !late ? `<button class="btn danger" data-cxl="${idx}">${ic('x', 15)} Отменить</button><button class="btn" data-rs="${idx}">${ic('cal', 15)} Перенести</button>${''}` : ''}${desk() && idx !== undefined && !['cx', 'mv', 'ns'].includes(e.st) && !late ? `<button class="btn" data-pay>${ic('card', 15)} Оплата</button>` : ''}${pid ? `<button class="btn pr" data-pt="${pid}">${ic('user', 15)} ${desk() && act ? 'Карточка' : 'Карточка пациента'}</button>` : ''}</div></div>`;
+    <div class="ft">${e.st === 'now' && idx !== undefined && !e.day && (desk() || (docMode() && e.d === me())) ? `<button class="btn pr" data-fin="${idx}">${ic('check', 15)} Завершить приём</button>` : ''}${desk() && late ? `<button class="btn danger" data-ns="${idx}">${ic('x', 15)} Не пришёл</button><button class="btn" data-arr="${idx}">${ic('check', 15)} Пришёл</button>` : ''}${desk() && act && !late ? `<button class="btn danger" data-cxl="${idx}">${ic('x', 15)} Отменить</button><button class="btn" data-rs="${idx}">${ic('cal', 15)} Перенести</button>${''}` : ''}${desk() && idx !== undefined && !['cx', 'mv', 'ns'].includes(e.st) && !late ? `<button class="btn" data-pay>${ic('card', 15)} Оплата</button>` : ''}${pid ? `<button class="btn pr" data-pt="${pid}">${ic('user', 15)} ${desk() && act ? 'Карточка' : 'Карточка пациента'}</button>` : ''}</div></div>`;
   $('#modal').hidden = false;
 }
 const RSD = [['Чт', 17], ['Пт', 18], ['Сб', 19], ['Пн', 21], ['Вт', 22]];
@@ -2673,6 +2680,155 @@ function leadDlg(id) {
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-linfo]'); if (!t) return; e.stopPropagation(); leadDlg(+t.dataset.linfo); }, true);
 
+/* ===== Этап 14: автосписание, хозрасходники, инвентаризация ===== */
+Object.assign(S, { bt: 'stock', bc: 'all' });
+STK.push(
+  { n: 'Вода дистиллированная 5 л', c: 'Хозяйственные', hz: 1, q: 6, min: 8, u: 'бут', wk: 10, pr: 900 },
+  { n: 'Дезинфицирующее средство 1 л', c: 'Хозяйственные', hz: 1, q: 4, min: 3, u: 'фл', wk: 2, pr: 6500 },
+  { n: 'Салфетки бумажные', c: 'Хозяйственные', hz: 1, q: 12, min: 10, u: 'уп', wk: 6, pr: 1200 },
+  { n: 'Слюноотсосы', c: 'Хозяйственные', hz: 1, q: 3, min: 4, u: 'уп по 100', wk: 2, pr: 2800 },
+  { n: 'Стаканчики одноразовые', c: 'Хозяйственные', hz: 1, q: 5, min: 4, u: 'уп по 100', wk: 2, pr: 1500 },
+  { n: 'Бахилы', c: 'Хозяйственные', hz: 1, q: 2, min: 3, u: 'уп по 100', wk: 1.5, pr: 2000 },
+  { n: 'Чековая лента', c: 'Хозяйственные', hz: 1, q: 10, min: 6, u: 'рул', wk: 3, pr: 450 }
+);
+const stk = n => STK.find(s => s.n === n);
+Object.assign(stk('Анестетик, карпулы'), { ex: '15.01.2027', exq: 40 });
+Object.assign(stk('Композит светоотверждаемый'), { ex: '28.02.2027', exq: 2 });
+Object.assign(stk('Слепочная масса А-силикон'), { ex: '20.01.2027', exq: 1 });
+Object.assign(stk('Дезинфицирующее средство 1 л'), { ex: '10.01.2027', exq: 1 });
+const exDays = s => { if (!s.ex) return 999; const [d, m, y] = s.ex.split('.').map(Number); return Math.round((new Date(y, m - 1, d) - new Date(2026, 11, 17)) / 864e5); };
+const fq = q => { const r = Math.round(q * 100) / 100; return Number.isInteger(r) ? String(r) : String(r).replace('.', ','); };
+const BASE = [['Перчатки нитриловые', .02], ['Маски медицинские', .02], ['Стаканчики одноразовые', .01], ['Слюноотсосы', .01], ['Салфетки бумажные', .02], ['Бахилы', .01]];
+const NORMS = [
+  [/Имплант(?!олог)|Имплантация/, 'Имплантация', [['Имплант 4.0×10', 1], ['Костный материал 0,5 г', 1], ['Анестетик, карпулы', 3]]],
+  [/Синус/, 'Синус-лифтинг', [['Костный материал 0,5 г', 2], ['Анестетик, карпулы', 3]]],
+  [/Удален/, 'Удаление зуба', [['Анестетик, карпулы', 2]]],
+  [/Пульпит|канал/, 'Лечение каналов', [['Эндодонтические файлы', .5], ['Анестетик, карпулы', 2], ['Композит светоотверждаемый', .1]]],
+  [/Кариес|кариес|Пломба/, 'Лечение кариеса', [['Композит светоотверждаемый', .3], ['Анестетик, карпулы', 1], ['Боры алмазные', 1]]],
+  [/Фиксация брекет/, 'Фиксация брекетов', [['Брекет-система металлическая', 1]]],
+  [/Корон|Винир|Примерка/, 'Коронки и виниры', [['Слепочная масса А-силикон', .5], ['Анестетик, карпулы', 1]]],
+  [/молочн/, 'Лечение молочного зуба', [['Анестетик, карпулы', 1], ['Композит светоотверждаемый', .1]]]
+];
+const normOf = sv => { const r = NORMS.find(([re]) => re.test(sv)); return [...(r ? r[2] : []), ...BASE]; };
+const normCost = L => L.reduce((a, [n, q]) => a + (stk(n) ? stk(n).pr * q : 0), 0);
+const MOVES = EV.filter(e => e.st === 'done').sort((a, b) => b.s - a.s).map(e => ({ t: hm(e.e), k: 'auto', p: e.p, sv: e.sv, d: e.d, L: normOf(e.sv) }));
+MOVES.push({ t: '09:00', k: 'hand', p: 'Сауле · администратор', sv: 'Расход за день', L: [['Вода дистиллированная 5 л', 2]] }, { t: '08:50', k: 'in', p: 'Заказ № 214 · ДентМаркет', sv: 'Поступление', L: [['Имплант 4.5×11.5', 12]] });
+const INVH = [
+  { dt: '30 ноября', who: 'Сауле Амирова', n: 26, L: [['Перчатки нитриловые', -1.2], ['Анестетик, карпулы', -8], ['Боры алмазные', -3], ['Салфетки бумажные', 2]] },
+  { dt: '31 октября', who: 'Сауле Амирова', n: 24, L: [['Анестетик, карпулы', -5], ['Маски медицинские', -1]] }
+];
+const invSum = L => L.reduce((a, [n, d]) => a + (stk(n) ? stk(n).pr * d : 0), 0);
+let INVF = null;
+function writeOff(e) {
+  const L = normOf(e.sv), low = [];
+  L.forEach(([n, q]) => { const s = stk(n); if (!s) return; const was = s.q; s.q = Math.max(0, Math.round((s.q - q) * 100) / 100); if (was >= s.min && s.q < s.min) low.push(s); });
+  MOVES.unshift({ t: nowT(), k: 'auto', p: e.p, sv: e.sv, d: e.d, L, nw: 1 });
+  low.forEach(s => { notify({ to: 'adm', k: 'warn', title: `Пора заказать: ${s.n}`, text: `Осталось ${fq(s.q)} ${s.u} при минимуме ${s.min} · списано после приёма`, link: 'buy' }); notify({ to: 'own', k: 'warn', title: `Склад: заканчивается ${s.n}`, text: `Осталось ${fq(s.q)} ${s.u} · администратор получил задачу заказать`, link: 'buy' }); });
+  return { L, sum: normCost(L), low };
+}
+const mvRow = m => { const d = m.d ? drBy(m.d) : null, sum = normCost(m.L), K = { auto: ['info', 'Приём · авто'], hand: ['warn', 'Вручную'], in: ['good', 'Поступление'], inv: ['mute', 'Инвентаризация'] }[m.k];
+  return `<tr class="${m.nw ? 'pnew' : ''}"><td class="mono">${m.t}</td><td><span class="b ${K[0]}">${K[1]}</span></td><td><b>${m.p}</b><span class="s2">${m.sv}${d ? ' · ' + d.n : ''}</span></td><td class="mvl">${(() => { const bn = BASE.map(x => x[0]), main = m.k === 'auto' ? m.L.filter(([n]) => !bn.includes(n)) : m.L, hasB = m.k === 'auto' && m.L.some(([n]) => bn.includes(n)); return main.map(([n, q]) => `<span>${n.replace(/ \d.*| ,.*/, '')} <b>${m.k === 'in' ? '+' : '−'}${fq(q)}</b></span>`).join('') + (hasB ? '<span class="bse">расходники на приём</span>' : ''); })()}</td><td class="r mono">${m.k === 'in' ? '+' : ''}${tg(Math.round(sum / 10) * 10)}</td></tr>`; };
+function vStock() {
+  const low = STK.filter(s => !s.ord && s.q < s.min).length, exp = STK.filter(s => exDays(s) <= 45);
+  const bought = ORD.reduce((a, o) => a + o.sum, 0), way = ORD.filter(o => o.st !== 'done');
+  const L = STK.map((s, i) => ({ s, i })).filter(({ s }) => S.bc === 'all' || (S.bc === 'hz' ? s.hz : !s.hz));
+  const autoToday = MOVES.filter(m => m.k === 'auto'), autoSum = autoToday.reduce((a, m) => a + normCost(m.L), 0);
+  const tabs = `<div class="chips seg">${[['stock', 'Склад'], ['moves', 'Списания'], ['inv', 'Инвентаризация']].map(([k, t]) => `<button class="chip ${S.bt === k ? 'on' : ''}" data-bt="${k}">${t}</button>`).join('')}</div>`;
+  const head = `<div class="ph"><div><h1>Склад и закупки</h1><p>Материалы списываются сами после каждого приёма — по нормам на услугу. Хозяйственные расходники ведёт администратор. Раз в месяц — инвентаризация.</p></div>
+    <div class="pa">${tabs}<button class="btn pr" data-buy="low">${ic('plus', 16)} Новая закупка</button></div></div>
+  <div class="grid k5 st">
+    ${kpi('Пора заказать', N(low), `${plural(low, 'позиция', 'позиции', 'позиций')} ниже минимума`, { hero: 1, i: 'alert' })}
+    ${kpi('Списано сегодня', N(Math.round(autoSum / 100) * 100, 't'), `${autoToday.length} ${plural(autoToday.length, 'приём', 'приёма', 'приёмов')} · автоматически`, { i: 'check' })}
+    ${kpi('Истекает срок', N(exp.length), `${plural(exp.length, 'позиция', 'позиции', 'позиций')} в ближайшие 45 дней`, { i: 'clock' })}
+    ${kpi('Расход материалов', N(2.3e6, 'm'), `12,5% выручки · норма до 15%`, { i: 'wallet' })}
+    ${kpi('Закуплено в декабре', N(bought, 'm'), `в пути ${way.length} ${plural(way.length, 'заказ', 'заказа', 'заказов')}`, { i: 'box' })}
+  </div>`;
+  if (S.bt === 'moves') return head + `
+  <div class="grid g21">
+    <div class="card"><div class="ch"><div><h3>Движение склада сегодня</h3><div class="sub">Каждый закрытый приём списывает материалы по норме · вручную — хозрасход и порча</div></div>${desk() ? `<button class="btn sm" data-wo>${ic('plus', 14)} Списать вручную</button>` : ''}</div>
+      <div class="tw"><table class="tb mvt"><thead><tr><th>Время</th><th>Тип</th><th>Пациент / основание</th><th>Что списано</th><th class="r">Сумма</th></tr></thead><tbody>${MOVES.map(mvRow).join('')}</tbody></table></div></div>
+    <div class="card"><div class="ch"><div><h3>Нормы списания</h3><div class="sub">Что уходит на одну услугу · настраиваются под клинику</div></div></div>
+      <div class="nrm">${NORMS.map(([, n, L]) => `<div><div class="nh"><b>${n}</b><span class="mono">${tg(Math.round(normCost([...L, ...BASE]) / 10) * 10)}</span></div><span>${L.map(([m, q]) => `${m.replace(/ \d.*| ,.*/, '').replace(', карпулы', '')} × ${fq(q)}`).join(' · ')}</span></div>`).join('')}
+        <div><div class="nh"><b>На каждый приём</b><span class="mono">${tg(Math.round(normCost(BASE) / 10) * 10)}</span></div><span>перчатки, маска, стаканчик, слюноотсос, салфетки, бахилы</span></div></div></div>
+  </div>`;
+  if (S.bt === 'inv') { const last = INVH[0], ls = invSum(last.L); return head + `
+  <div class="grid g21">
+    <div class="card"><div class="ch"><div><h3>Последняя инвентаризация · ${last.dt}</h3><div class="sub">Провела ${last.who} · пересчитано ${last.n} позиций · расхождения в ${last.L.length}</div></div>${desk() ? `<button class="btn pr sm" data-inv>${ic('check', 14)} Начать инвентаризацию</button>` : ''}</div>
+      <div class="tw"><table class="tb"><thead><tr><th>Материал</th><th class="r">Расхождение</th><th class="r">Сумма</th><th>Что это значит</th></tr></thead><tbody>
+      ${last.L.map(([n, d]) => { const s = stk(n); return `<tr><td><b>${n}</b><span class="s2">${s.c}</span></td><td class="r mono"><b style="color:var(--${d < 0 ? 'bad' : 'good'})">${d > 0 ? '+' : '−'}${fq(Math.abs(d))} ${s.u}</b></td><td class="r mono">${d > 0 ? '+' : '−'}${tg(Math.abs(Math.round(s.pr * d)))}</td><td class="sub">${d < 0 ? (s.hz || /Перчат|Маск/.test(n) ? 'расход больше нормы' : 'не списано по приёму или пропало') : 'забыли оприходовать'}</td></tr>`; }).join('')}</tbody></table></div>
+      <div class="warnbox ${ls < 0 ? '' : 'ok'}" style="margin-top:14px">${ic(ls < 0 ? 'alert' : 'check', 17)}<span>Итог: ${ls < 0 ? 'недостача' : 'излишек'} на <b>${tg(Math.abs(Math.round(ls)))}</b>. Больше всего расходится анестетик — стоит проверить, все ли приёмы закрываются в программе.</span></div></div>
+    <div class="card"><div class="ch"><div><h3>История</h3><div class="sub">Раз в месяц, в последний рабочий день</div></div></div>
+      <div class="wlist">${INVH.map(h => { const v = invSum(h.L); return `<div class="wrow"><div class="x"><b>${h.dt}</b><span>${h.who} · ${h.n} позиций · расхождений ${h.L.length}</span></div><b class="mono" style="color:var(--${v < 0 ? 'bad' : 'good'})">${v < 0 ? '−' : '+'}${tg(Math.abs(Math.round(v)))}</b></div>`; }).join('')}
+        <div class="wrow"><div class="x"><b>31 декабря</b><span>следующая · напомним администратору утром</span></div><span class="b info">запланирована</span></div></div></div>
+  </div>`; }
+  return head + `
+  <div class="grid g21">
+    <div class="card"><div class="ch"><div><h3>Склад</h3><div class="sub">Остатки на сейчас · медицинские списываются после каждого приёма</div></div>
+      <div class="chips">${[['all', 'Все'], ['med', 'Медицинские'], ['hz', 'Хозяйственные']].map(([k, t]) => `<button class="chip ${S.bc === k ? 'on' : ''}" data-bc="${k}">${t}</button>`).join('')}</div></div>
+      <div class="tw"><table class="tb"><thead><tr><th>Материал</th><th>Остаток</th><th class="r">Минимум</th><th class="r">Хватит на</th><th>Статус</th><th></th></tr></thead><tbody>
+      ${L.map(({ s, i }) => { const [t, k] = stS(s), days = s.wk ? Math.floor(s.q / s.wk * 7) : 0, ed = exDays(s); return `<tr><td><b>${s.n}</b><span class="s2">${s.c}${s.ex ? ` · <span style="color:var(--${ed <= 45 ? 'warn' : 'mute'})">годен до ${s.ex}${ed <= 45 && s.exq ? ` (${s.exq} ${s.u})` : ''}</span>` : ''}</span></td><td style="min-width:120px"><b class="num">${fq(s.q)} ${s.u}</b><div class="pb" style="margin-top:5px"><i style="width:${Math.min(s.q / (s.min * 2), 1) * 100}%;background:var(--${k === 'bad' ? 'bad' : k === 'warn' ? 'warn' : 'fill'})"></i></div></td><td class="r">${s.min}</td><td class="r">${s.wk ? `${days} ${plural(days, 'день', 'дня', 'дней')}` : '—'}</td><td><span class="b ${k}">${t}</span></td><td class="r">${s.ord ? '' : `<button class="btn sm" data-buy="${i}">Заказать</button>`}</td></tr>`; }).join('')}
+      </tbody></table></div></div>
+    <div class="card"><div class="ch"><div><h3>Заказы поставщикам</h3><div class="sub">Декабрь</div></div></div>
+      <div class="list">${ORD.map(o => `<div class="li" style="align-items:flex-start"><div class="x"><b>№ ${o.no} · ${o.sup}</b><span style="display:block">${o.it}</span><span>${o.st === 'done' ? 'получен ' + o.eta : o.st === 'way' ? 'заказан ' + o.dt + ' · привезут ' + o.eta : 'отправлен сегодня'}</span></div><b class="num">${tg(o.sum)}</b></div>`).join('')}</div></div>
+  </div>
+  <div class="grid g11">
+    <div class="card"><div class="ch"><div><h3>Себестоимость услуг</h3><div class="sub">Сколько стоят материалы и лаборатория на одну услугу</div></div></div>
+      <div class="tw"><table class="tb"><thead><tr><th>Услуга</th><th class="r">Цена</th><th class="r">Материалы</th><th class="r">Остаётся</th></tr></thead><tbody>
+      ${COST.map(([n, p, c]) => `<tr><td><b>${n}</b></td><td class="r">${tg(p)}</td><td class="r">${tg(c)}</td><td class="r"><b style="color:var(--good)">${Math.round((p - c) / p * 100)}%</b></td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><div class="ch"><div><h3>Расход материалов по врачам</h3><div class="sub">Декабрь · доля от выручки врача</div></div></div>
+      <div class="hb">${[['er', 1.1e6], ['di', 0.5e6], ['ay', 0.35e6], ['ti', 0.28e6], ['ma', 0.07e6]].map(([id, v], i) => { const d = drBy(id); return `<div class="r"><span>${d.n} <span class="sub">· ${Math.round(v / d.rev * 100)}% выручки</span></span><b class="num">${mln(v)}</b><div class="bar"><i style="width:${v / 1.1e6 * 100}%;background:var(--${d.k});animation-delay:${i * 60}ms"></i></div></div>`; }).join('')}</div></div>
+  </div>`;
+}
+function woDlg() {
+  const H = STK.map((s, i) => ({ s, i })).filter(x => x.s.hz).concat(STK.map((s, i) => ({ s, i })).filter(x => !x.s.hz));
+  $('#modal').innerHTML = `<div class="dlg" role="dialog" aria-label="Списать вручную">
+    <div class="ch" style="margin:0"><div><h3>Списать вручную</h3><div class="sub">Хозяйственный расход, порча, истёк срок</div></div><button class="ib" data-close>${ic('x', 16)}</button></div>
+    <div class="fl"><label>Что</label><select id="wo-i">${H.map(({ s, i }) => `<option value="${i}">${s.n} · осталось ${fq(s.q)} ${s.u}</option>`).join('')}</select></div>
+    <div class="fl"><label>Сколько</label><input id="wo-q" inputmode="decimal" value="1"></div>
+    <div class="fl"><label>Причина</label><div class="opts">${['Расход за день', 'Испорчено', 'Истёк срок', 'Другое'].map((r, k) => `<button class="${k ? '' : 'on'}" data-wor="${r}">${r}</button>`).join('')}</div></div>
+    <div class="ft"><button class="btn" data-close>Отмена</button><button class="btn pr" data-wos>${ic('check', 15)} Списать</button></div></div>`;
+  $('#modal').hidden = false;
+}
+function invDlgS() {
+  INVF = INVF || STK.map(s => { const d = { 'Анестетик, карпулы': -6, 'Перчатки нитриловые': -1, 'Боры алмазные': -2, 'Бахилы': .5 }[s.n] || 0; return Math.max(0, Math.round((s.q + d) * 100) / 100); });
+  const diff = STK.map((s, i) => INVF[i] - s.q), tot = diff.reduce((a, d, i) => a + d * STK[i].pr, 0), n = diff.filter(d => Math.abs(d) > .001).length;
+  $('#modal').innerHTML = `<div class="dlg" role="dialog" aria-label="Инвентаризация" style="width:min(680px,100%)">
+    <div class="ch" style="margin:0"><div><h3>Инвентаризация · 17 декабря</h3><div class="sub">Пересчитайте полки и впишите, сколько есть на самом деле. Расхождения подсветятся.</div></div><button class="ib" data-close>${ic('x', 16)}</button></div>
+    <div class="hint" style="margin:10px 0 4px">Для примера часть цифр уже внесена — в работе вводите то, что насчитали.</div>
+    <div class="tw" style="max-height:46vh;overflow:auto"><table class="tb ivt"><thead><tr><th>Материал</th><th class="r">По учёту</th><th class="r">Факт</th><th class="r">Разница</th></tr></thead><tbody>
+    ${STK.map((s, i) => { const d = diff[i]; return `<tr class="${Math.abs(d) > .001 ? 'dif' : ''}"><td><b>${s.n}</b><span class="s2">${s.c}</span></td><td class="r mono">${fq(s.q)} ${s.u}</td><td class="r"><input data-ivf="${i}" value="${fq(INVF[i])}" inputmode="decimal"></td><td class="r mono" style="color:var(--${d < 0 ? 'bad' : d > 0 ? 'good' : 'mute'})">${Math.abs(d) > .001 ? (d > 0 ? '+' : '−') + fq(Math.abs(d)) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="ivs"><span>Расхождений: <b>${n}</b></span><span>Итог: <b style="color:var(--${tot < 0 ? 'bad' : 'good'})">${tot < 0 ? 'недостача ' : tot > 0 ? 'излишек ' : ''}${tg(Math.abs(Math.round(tot)))}</b></span></div>
+    <div class="ft"><button class="btn" data-close>Отмена</button><button class="btn pr" data-ivs>${ic('check', 15)} Сохранить и обновить остатки</button></div></div>`;
+  $('#modal').hidden = false;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-bt],[data-bc],[data-wo],[data-wor],[data-wos],[data-inv],[data-ivs],[data-fin]'); if (!t) return;
+  e.stopPropagation(); const D = t.dataset;
+  if (D.bt) { S.bt = D.bt; rerender(); return; }
+  if (D.bc) { S.bc = D.bc; rerender(); return; }
+  if ('wo' in D) { woDlg(); return; }
+  if (D.wor) { $('#modal').querySelectorAll('[data-wor]').forEach(b => b.classList.toggle('on', b === t)); return; }
+  if ('wos' in D) {
+    const s = STK[+$('#wo-i').value], q = Math.abs(parseFloat($('#wo-q').value.replace(',', '.')) || 0), why = ($('#modal [data-wor].on') || {}).dataset.wor;
+    if (!q) { toast('Укажите количество'); return; }
+    const was = s.q; s.q = Math.max(0, Math.round((s.q - q) * 100) / 100); MOVES.unshift({ t: nowT(), k: 'hand', p: 'Сауле · администратор', sv: why, L: [[s.n, q]], nw: 1 });
+    if (was >= s.min && s.q < s.min) notify({ to: 'own', k: 'warn', title: `Склад: заканчивается ${s.n}`, text: `Осталось ${fq(s.q)} ${s.u} · пора заказать`, link: 'buy' });
+    $('#modal').hidden = true; rerender(); toast(`Списано: ${s.n} × ${fq(q)} · ${why.toLowerCase()}`); return;
+  }
+  if ('inv' in D) { INVF = null; invDlgS(); return; }
+  if ('ivs' in D) {
+    const L = []; STK.forEach((s, i) => { const d = Math.round((INVF[i] - s.q) * 100) / 100; if (Math.abs(d) > .001) L.push([s.n, d]); s.q = INVF[i]; });
+    INVH.unshift({ dt: '17 декабря', who: 'Сауле Амирова', n: STK.length, L }); MOVES.unshift({ t: nowT(), k: 'inv', p: 'Сауле · администратор', sv: 'Инвентаризация', L: L.map(([n, d]) => [n, Math.abs(d)]), nw: 1 });
+    const v = invSum(L); notify({ to: 'own', k: 'warn', title: 'Инвентаризация проведена', text: `${L.length} расхождений · ${v < 0 ? 'недостача' : 'излишек'} ${tg(Math.abs(Math.round(v)))}`, link: 'buy' });
+    INVF = null; $('#modal').hidden = true; S.bt = 'inv'; rerender(); toast(`Инвентаризация сохранена · остатки обновлены · владелец получил итог`); return;
+  }
+  if (D.fin !== undefined) {
+    const ev = CE()[+D.fin]; if (!ev) return; ev.st = 'done'; const r = writeOff(ev);
+    $('#modal').hidden = true; rerender(); toast(`Приём завершён · со склада списано ${r.L.length} позиций на ${tg(Math.round(r.sum / 10) * 10)}${r.low.length ? ` · ${r.low[0].n} — пора заказать` : ''}`);
+  }
+}, true);
+document.addEventListener('input', e => { const t = e.target.closest('[data-ivf]'); if (!t || !INVF) return; INVF[+t.dataset.ivf] = Math.max(0, parseFloat(t.value.replace(',', '.')) || 0); clearTimeout(t._t); t._t = setTimeout(() => { const p = t.selectionStart, k = t.dataset.ivf; invDlgS(); const n = $(`#modal [data-ivf="${k}"]`); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (x) {} } }, 500); });
+
 /* ===== Демо-сценарий: от заявки до оплаты ===== */
 const SID = 20;
 const SC = { on: false, i: -1, auto: true, log: [], name: 'Ержан Бекмуханов', t: 0 };
@@ -2737,7 +2893,7 @@ const STEPS = [
     slog('13:00', 'Ерлан', 'Начал приём');
   } },
   { who: 'Ерлан · врач', t: 'Приём завершён', x: 'Врач завершает приём. Визит записан в карточку пациента, а список работ ушёл администратору для счёта.', run() {
-    $('#modal').hidden = true; const e = sEv(); e.st = 'done'; SC.done = 1;
+    $('#modal').hidden = true; const e = sEv(); e.st = 'done'; SC.done = 1; writeOff(e);
     const p = PL.find(x => x.id === SID); p.vis = 1; p.last = '17.12.2026'; p.st = 'treat';
     slog('14:00', 'Ерлан', 'Завершил приём: имплант 36 установлен'); rerender(); toast('Приём завершён · работы переданы администратору'); spot('tr[data-sid]', 200);
   } },
@@ -2842,7 +2998,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => { if (e.target.id === 'bkgoal') S.bk.goal = e.target.value; });
 
 /* ===== Роутер ===== */
-const VIEWS = { load: vLoad, dash: vDash, leads: vLeads, cal: vCal, pts: vPts, patient: vPatient, ads: vAds, fin: vFin, pays: vPays, buy: vBuy, docs: vDocs, doctor: vDoctor, earn: vEarn, loyal: vLoyal };
+const VIEWS = { buy: vStock, load: vLoad, dash: vDash, leads: vLeads, cal: vCal, pts: vPts, patient: vPatient, ads: vAds, fin: vFin, pays: vPays, docs: vDocs, doctor: vDoctor, earn: vEarn, loyal: vLoyal };
 let first = true;
 function route() {
   const m = location.hash.match(/^#v([123])-(\w+)/);
