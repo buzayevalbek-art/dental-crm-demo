@@ -657,6 +657,22 @@ html[data-v="2"] #view{padding-top:10px}
 .ivt tr.dif td{background:color-mix(in srgb,var(--warn) 8%,transparent)}
 .ivs{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:13.5px}
 
+.icd{display:inline-block;font:600 10.5px var(--mono);padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info);margin-right:6px;vertical-align:1px}
+.dlg.f58{width:min(880px,100%)}
+.paper58{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:26px 30px;font:12.5px/1.45 var(--font)}
+.paper58 .h58{display:flex;justify-content:space-between;gap:20px;font-size:11.5px;color:#333}.paper58 .h58 .r{text-align:right}.paper58 .h58 .r span{color:#999;font-size:10px}
+.paper58 h2{font-size:14.5px;text-align:center;margin:16px 0 12px;letter-spacing:.02em}
+.paper58 h4{font-size:12.5px;margin:16px 0 6px;text-transform:none}
+.paper58 p{margin:4px 0}.paper58 .leg{font-size:11px;color:#555}
+.paper58 table{width:100%;border-collapse:collapse;font-size:12px}
+.paper58 .kv td{border:1px solid #bbb;padding:5px 8px;vertical-align:top}.paper58 .kv td:nth-child(odd){color:#555;width:16%;background:#f6f6f6}
+.paper58 .tb58 th,.paper58 .tb58 td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}.paper58 .tb58 th{background:#f1f1f1;font-weight:600}.paper58 .tb58 .r{text-align:right;white-space:nowrap}
+.paper58 .tf58 td{border:1px solid #bbb;text-align:center;padding:3px 0;width:5.6%}.paper58 .tf58 td b{display:block;height:17px;font-size:12.5px}.paper58 .tf58 td span{display:block;font:500 10px var(--mono);color:#666;border-top:1px solid #ddd;padding-top:2px}.paper58 .tf58 td.sep{border:0;width:2%}
+.paper58 .sg{display:flex;justify-content:space-between;gap:24px;margin-top:22px;font-size:12px}
+.dlg.f58>.ch{flex-wrap:nowrap;align-items:flex-start;gap:12px}.dlg.f58>.ch>div{min-width:0}.paper58 .tf58{table-layout:fixed}
+@media (max-width:700px){.paper58{padding:14px 10px;overflow-x:auto}.paper58 .h58{flex-direction:column;gap:6px}.paper58 .h58 .r{text-align:left}.paper58 .kv td{display:block;width:auto!important}.paper58 .tb58{font-size:10.5px}.paper58 .tb58 th,.paper58 .tb58 td{padding:4px 5px;word-break:break-word}.paper58 .tf58 td b{font-size:10px;height:14px}.paper58 .tf58 td span{font-size:8px}.paper58 .sg{flex-direction:column;gap:12px}}
+@media print{body>*:not(#modal){display:none!important}#modal{position:static!important;display:block!important;background:none!important;backdrop-filter:none!important;padding:0!important}#modal .dlg{box-shadow:none!important;border:0!important;max-height:none!important;overflow:visible!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important;animation:none!important}#modal .noprint{display:none!important}.paper58{border:0;padding:0}}
+
 /* ===== Этап 6: обзор по периодам ===== */
 .k6{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:1300px){.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1219,7 +1235,7 @@ function vPatient() {
   const T = n => n ? `<div class="tooth ${tcl(n)} ${pt(n).length ? 'click' : ''}" ${pt(n).length ? `data-tt="${n}"` : ''} data-tip="<b>Зуб ${n}</b><br>${tip(n)}"><i></i>${n}</div>` : '<div class="gap"></div>';
   return `
   <div class="ph"><div><a class="lnk" href="${href('pts')}" style="margin-bottom:6px">← ${docMode() ? 'Мои пациенты' : 'Все пациенты'}</a><h1>Карточка пациента</h1><p>Всё о пациенте в одном месте: данные, зубная карта, план лечения, история визитов и оплат. Видят администратор и лечащий врач.</p></div>
-    <div class="pa">${desk() ? `<button class="btn" data-toast="Откроется чат с пациентом в WhatsApp">${ic('chat', 16)} Написать</button><a class="btn" href="${href('leads')}">${ic('cal', 16)} Записать</a>` : ''}<button class="btn" data-disc>${ic('percent', 16)} Скидка</button>${desk() ? `<button class="btn pr" data-pay>${ic('plus', 16)} Добавить оплату</button>` : ''}</div></div>
+    <div class="pa">${desk() ? `<button class="btn" data-toast="Откроется чат с пациентом в WhatsApp">${ic('chat', 16)} Написать</button><a class="btn" href="${href('leads')}">${ic('cal', 16)} Записать</a>` : ''}<button class="btn" data-f58>${ic('doc', 16)} Медкарта 058/у</button><button class="btn" data-disc>${ic('percent', 16)} Скидка</button>${desk() ? `<button class="btn pr" data-pay>${ic('plus', 16)} Добавить оплату</button>` : ''}</div></div>
   <div class="grid g21">
     <div class="card">
       <div class="pt-h"><div class="ava lg" style="--k:var(--${C.dk})">${ini(C.p.sn)}</div><div style="flex:1"><h2>${C.fio}</h2><div class="sub">${C.p.vis ? 'Пациент ' + C.first : 'Новый пациент'} · лечащий врач ${C.doc}</div><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${C.badge}<span class="tag">${C.src}</span></div></div></div>
@@ -2433,7 +2449,7 @@ function planForm(C, P) {
     </div>
     <div class="fl"><span>Зубы <em class="sub">${F.tt.length ? 'выбрано: ' + F.tt.join(', ') : 'не выбраны — пункт для всего рта'}</em></span>
       <div class="pmap pk"><div class="pjaw">${UPJ.map(Tm).join('')}</div><div class="pjaw">${LOJ.map(Tm).join('')}</div></div></div>
-    <label class="fl"><span>Диагноз</span><input data-pf="dx" list="dxl" value="${F.dx}" placeholder="Например: Глубокий кариес"><datalist id="dxl">${DXS.map(x => `<option value="${x}">`).join('')}</datalist></label>
+    <label class="fl"><span>Диагноз по МКБ-10 ${F.dx && icdOf(F.dx) ? `<em class="sub">· ${icdOf(F.dx)} — ${icdName(icdOf(F.dx))}</em>` : ''}</span><input data-pf="dx" list="dxl" value="${F.dx}" placeholder="Начните вводить код или название: K02.1 Кариес дентина"><datalist id="dxl">${ICD.map(([c, n]) => `<option value="${c} ${n}">`).join('')}</datalist></label>
     <label class="fl"><span>Что сделать</span><select data-pf="ck"><option value="" ${F.ck ? '' : 'selected'}>Своя процедура…</option>${PCAT.map(([g, L], a) => `<optgroup label="${g}">${L.map(([n, p, per], b) => `<option value="${a}|${b}" ${F.ck === a + '|' + b ? 'selected' : ''}>${n} — ${tg(p)}${per ? ' за зуб' : ''}</option>`).join('')}</optgroup>`).join('')}</select></label>
     ${F.ck ? '' : `<label class="fl"><span>Название процедуры</span><input data-pf="sv" value="${F.sv}" placeholder="Например: Шинирование зубов"></label>`}
     <div class="pfg">
@@ -2464,7 +2480,7 @@ function planDlg(tooth) {
     ${tooth ? `<div class="pflt">Показан только зуб <b>${tooth}</b><button class="chip" data-pft="0">${ic('x', 12)} Показать весь план</button></div>` : '<div class="pflt sub">Нажмите на зуб, чтобы увидеть, что с ним делать</div>'}
     ${P.stages.map((s, si) => { const L = s.items.map((x, ii) => ({ x, ii })).filter(o => vis(o.x)); if (!L.length && (tooth || !ed)) return ''; const sum = s.items.reduce((a, x) => a + x.price, 0); return `<div class="pstg"><div class="psh"><b>Этап ${si + 1} · ${s.n}</b><span class="mono">${tg(sum)}${ed ? `<button class="lnk" data-padd="${si}">+ пункт</button>` : ''}</span></div>
       ${L.length ? `<div class="tw"><table class="tb ptb ${ed ? 'ed' : ''}"><thead><tr><th>Зуб</th><th>Диагноз → что сделать</th><th>Врач</th><th>Статус</th><th class="r">Стоимость</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>
-      ${L.map(({ x, ii }) => { const dd = drBy(x.d), [k, t] = PST2[x.st], key = si + '-' + ii, fin = x.st === 'done' || x.st === 'today'; return `<tr class="${x.nw ? 'pnew' : ''}"><td>${ttChip(x.tt)}</td><td>${x.dx ? `<span class="s2" style="margin:0 0 2px">${x.dx}</span>` : ''}<b>${x.sv}</b>${x.nw ? ' <span class="b info">добавлено</span>' : ''}</td><td><span class="who sm"><span class="ava sm" style="--k:var(--${dd.k})">${ini(dd.n)}</span><span>${dd.n.split(' ')[0]}</span></span></td><td><span class="b ${k}">${t}</span><span class="s2">${x.date}</span></td><td class="r mono">${x.price ? tg(x.price) : 'бесплатно'}</td>${ed ? `<td class="pact">${fin ? (x.prev ? `<button class="ib sm" data-pundo="${key}" title="Вернуть статус">↺</button>` : '') : `<button class="ib sm ok" data-pdone="${key}" title="Отметить выполненным">${ic('check', 14)}</button>${PE.del === key ? `<button class="btn sm danger" data-pdel="${key}">Удалить?</button>` : `<button class="ib sm" data-pdel="${key}" title="Удалить пункт">${ic('x', 14)}</button>`}`}</td>` : ''}</tr>`; }).join('')}
+      ${L.map(({ x, ii }) => { const dd = drBy(x.d), [k, t] = PST2[x.st], key = si + '-' + ii, fin = x.st === 'done' || x.st === 'today'; return `<tr class="${x.nw ? 'pnew' : ''}"><td>${ttChip(x.tt)}</td><td>${x.dx ? `<span class="s2" style="margin:0 0 2px">${icdChip(x.dx)}${x.dx.replace(/^[A-Z]\d\d\.\d\s*/, '')}</span>` : ''}<b>${x.sv}</b>${x.nw ? ' <span class="b info">добавлено</span>' : ''}</td><td><span class="who sm"><span class="ava sm" style="--k:var(--${dd.k})">${ini(dd.n)}</span><span>${dd.n.split(' ')[0]}</span></span></td><td><span class="b ${k}">${t}</span><span class="s2">${x.date}</span></td><td class="r mono">${x.price ? tg(x.price) : 'бесплатно'}</td>${ed ? `<td class="pact">${fin ? (x.prev ? `<button class="ib sm" data-pundo="${key}" title="Вернуть статус">↺</button>` : '') : `<button class="ib sm ok" data-pdone="${key}" title="Отметить выполненным">${ic('check', 14)}</button>${PE.del === key ? `<button class="btn sm danger" data-pdel="${key}">Удалить?</button>` : `<button class="ib sm" data-pdel="${key}" title="Удалить пункт">${ic('x', 14)}</button>`}`}</td>` : ''}</tr>`; }).join('')}
       </tbody></table></div>` : '<div class="sub" style="padding:6px 2px">В этапе пока нет пунктов</div>'}</div>`; }).join('')}
     ${ed && !tooth ? `<button class="padd" data-padd="new">${ic('plus', 15)} Новый этап</button>` : ''}
     <div class="ft"><button class="btn" data-toast="PDF плана лечения сохранён">${ic('down', 15)} Скачать PDF</button>${desk() ? `<button class="btn" data-toast="План лечения отправлен пациенту в WhatsApp (PDF)">${ic('send', 15)} Отправить в WhatsApp</button><a class="btn pr" href="${href('leads')}" data-close>${ic('cal', 15)} Записать на следующий этап</a>` : ''}${ed ? `<button class="btn pr" data-close>Готово</button>` : ''}</div>
@@ -2828,6 +2844,65 @@ document.addEventListener('click', e => {
   }
 }, true);
 document.addEventListener('input', e => { const t = e.target.closest('[data-ivf]'); if (!t || !INVF) return; INVF[+t.dataset.ivf] = Math.max(0, parseFloat(t.value.replace(',', '.')) || 0); clearTimeout(t._t); t._t = setTimeout(() => { const p = t.selectionStart, k = t.dataset.ivf; invDlgS(); const n = $(`#modal [data-ivf="${k}"]`); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (x) {} } }, 500); });
+
+/* ===== Этап 15: МКБ-10 и медкарта 058/у ===== */
+const ICD = [
+  ['Z01.2', 'Стоматологическое обследование'], ['K02.0', 'Кариес эмали'], ['K02.1', 'Кариес дентина'], ['K02.2', 'Кариес цемента'], ['K02.8', 'Другой кариес зубов'],
+  ['K03.6', 'Отложения [наросты] на зубах'], ['K03.7', 'Изменение цвета твёрдых тканей зубов'], ['K04.0', 'Пульпит'], ['K04.4', 'Острый апикальный периодонтит'],
+  ['K04.5', 'Хронический апикальный периодонтит'], ['K05.1', 'Хронический гингивит'], ['K05.3', 'Хронический пародонтит'], ['K07.2', 'Аномалии соотношения зубных дуг'],
+  ['K07.3', 'Аномалии положения зубов'], ['K08.1', 'Потеря зубов вследствие удаления или травмы'], ['K08.2', 'Атрофия беззубого альвеолярного края'],
+  ['K08.8', 'Другие уточнённые изменения зубов'], ['Z46.3', 'Подбор и подгонка зубного протеза'], ['Z96.5', 'Наличие зубного имплантата']
+];
+const icdName = c => (ICD.find(x => x[0] === c) || [])[1] || '';
+const icdOf = dx => {
+  if (!dx) return ''; const m = dx.match(/^([A-Z]\d\d\.\d)/); if (m) return m[1];
+  const R = [[/кровоточив/i, 'K05.1'], [/Недостаточно кости|атрофия/i, 'K08.2'], [/Отсутств|Выпал/i, 'K08.1'], [/Начальный кариес/i, 'K02.0'], [/вторичный/i, 'K02.8'], [/кариес/i, 'K02.1'],
+    [/пульпит/i, 'K04.0'], [/периодонтит/i, 'K04.5'], [/Налёт|камень/i, 'K03.6'], [/Скученност|положени/i, 'K07.3'], [/прикус/i, 'K07.2'], [/цвет|осветлить|Эстетик/i, 'K03.7'],
+    [/Разрушен|после лечения каналов/i, 'K08.8'], [/приживлени|После операции/i, 'Z96.5'], [/осмотр|Профилактик|фиссур/i, 'Z01.2']];
+  const r = R.find(([re]) => re.test(dx)); return r ? r[1] : '';
+};
+const icdChip = dx => { const c = icdOf(dx); return c ? `<span class="icd" data-tip="${c} — ${icdName(c)}">${c}</span>` : ''; };
+const F58 = { fill: 'П', crown: 'К', gone: 'О', impl: 'И', 'impl today': 'И' };
+const f58code = c => c.startsWith('K02') ? 'С' : c === 'K04.0' ? 'Р' : /K04\.[45]/.test(c) ? 'Pt' : /K08\.[12]/.test(c) ? 'О' : '';
+function f58Dlg() {
+  const C = withPays(ptCard(S.pt)), P = planGet(C), A = planAll(P), d = drBy(P.by), p = C.p, txt = s => String(s).replace(/<[^>]+>/g, '');
+  const st = {}; Object.entries(C.teeth || {}).forEach(([n, v]) => { st[n] = F58[v] || F58[v.split(' ')[0]] || ''; });
+  A.filter(x => x.st !== 'done' && x.st !== 'today').forEach(x => { const k = f58code(icdOf(x.dx)); if (k) x.tt.forEach(t => { if (typeof t === 'number' && !st[t]) st[t] = k; }); });
+  const row = L => L.map(n => n ? `<td><b>${st[n] || ''}</b><span>${n}</span></td>` : '<td class="sep"></td>').join('');
+  const DX = []; A.forEach(x => { const c = icdOf(x.dx); if (!c) return; const key = c + '|' + x.tt.join(','); if (!DX.some(y => y.key === key)) DX.push({ key, c, dx: x.dx, tt: x.tt }); });
+  const no = 'К-' + String(p.id).padStart(5, '0');
+  $('#npop').classList.remove('on');
+  $('#modal').innerHTML = `<div class="dlg f58" role="dialog" aria-label="Медицинская карта">
+    <div class="ch noprint" style="margin:0 0 12px"><div><h3>Медицинская карта · форма 058/у</h3><div class="sub">Заполнена из карточки, плана лечения и истории визитов · ${C.fio}</div></div><button class="ib" data-close>${ic('x', 16)}</button></div>
+    <div class="paper58">
+      <div class="h58"><div><b>Dental</b><br>г. Алматы, ул. Абилкайыр-хана, 213<br>тел. +7 727 000 00 00</div><div class="r">Форма № 058/у<br><span>образец, сверить с приказом МЗ РК</span></div></div>
+      <h2>МЕДИЦИНСКАЯ КАРТА СТОМАТОЛОГИЧЕСКОГО ПАЦИЕНТА № ${no}</h2>
+      <table class="kv"><tr><td>Ф. И. О.</td><td><b>${C.fio}</b></td><td>Дата рождения</td><td>${C.born} (${C.age} ${plural(C.age, 'год', 'года', 'лет')})</td></tr>
+        <tr><td>ИИН</td><td>${C.iin}</td><td>Телефон</td><td>${C.ph}</td></tr>
+        <tr><td>Адрес</td><td>________________________</td><td>Дата первичного обращения</td><td>${C.first && /\d/.test(C.first) ? C.first : P.made}</td></tr>
+        <tr><td>Лечащий врач</td><td>${C.doc}</td><td>Источник обращения</td><td>${txt(C.src || '—')}</td></tr></table>
+      <h4>1. Жалобы и анамнез</h4>
+      <p>Жалобы: ${txt(((A.find(x => x.dx && icdOf(x.dx) !== 'Z01.2') || {}).dx) || 'профилактический осмотр').replace(/^[A-Z]\d\d\.\d\s*/, '')}.<br>Перенесённые и сопутствующие заболевания, аллергия: ${txt(C.note[1])}</p>
+      <h4>2. Зубная формула (объективный осмотр)</h4>
+      <table class="tf58"><tr>${row([18, 17, 16, 15, 14, 13, 12, 11, 0, 21, 22, 23, 24, 25, 26, 27, 28])}</tr><tr>${row([48, 47, 46, 45, 44, 43, 42, 41, 0, 31, 32, 33, 34, 35, 36, 37, 38])}</tr></table>
+      <p class="leg">Обозначения: О — отсутствует, С — кариес, Р — пульпит, Pt — периодонтит, П — пломба, К — коронка, И — имплантат.</p>
+      <h4>3. Диагноз (МКБ-10)</h4>
+      <table class="tb58"><tr><th>Код</th><th>Наименование по МКБ-10</th><th>Зуб</th><th>Клиническое описание</th></tr>
+        ${DX.map(x => `<tr><td><b>${x.c}</b></td><td>${icdName(x.c)}</td><td>${x.tt.filter(t => typeof t === 'number').join(', ') || '—'}</td><td>${txt(x.dx).replace(/^[A-Z]\d\d\.\d\s*/, '')}</td></tr>`).join('') || '<tr><td colspan="4">—</td></tr>'}</table>
+      <h4>4. План лечения</h4>
+      <table class="tb58"><tr><th>Этап</th><th>Зуб</th><th>Лечение</th><th>Срок</th><th>Стоимость</th></tr>
+        ${P.stages.map((s, si) => s.items.map((x, i) => `<tr><td>${i ? '' : si + 1 + '. ' + s.n}</td><td>${x.tt.join(', ') || '—'}</td><td>${x.sv}</td><td>${x.st === 'done' || x.st === 'today' ? 'выполнено' : x.date}</td><td class="r">${x.price ? tg(x.price) : '—'}</td></tr>`).join('')).join('')}</table>
+      <p>План согласован: ${P.ok.toLowerCase().startsWith('согласован') ? 'да, ' + P.ok.replace(/^Согласован с пациентом\s*/, '') : 'нет (предварительный)'}. Итого по плану: ${tg(planSum(P).tot)}.</p>
+      <h4>5. Дневник лечения</h4>
+      <table class="tb58"><tr><th>Дата</th><th>Зуб / услуга</th><th>Проведено</th><th>Врач</th></tr>
+        ${C.visits.map(v => `<tr><td>${v.dt}</td><td>${v.t}</td><td>${(v.p || []).join(', ')}</td><td>${drBy(v.d).n}</td></tr>`).join('') || '<tr><td colspan="4">Визитов пока не было</td></tr>'}</table>
+      <div class="sg"><div>Информированное добровольное согласие на медицинское вмешательство получено.<br>Подпись пациента ______________</div><div>Врач: ${d.n}<br>Подпись ______________ Дата 17.12.2026</div></div>
+    </div>
+    <div class="ft noprint"><button class="btn" data-close>Закрыть</button><button class="btn pr" data-f58p>${ic('down', 15)} Печать / сохранить в PDF</button></div></div>`;
+  $('#modal').hidden = false;
+}
+document.addEventListener('change', e => { const t = e.target.closest('[data-pf="dx"]'); if (t && PE.form) { PE.form.dx = t.value; planDlg(); } });
+document.addEventListener('click', e => { const t = e.target.closest('[data-f58],[data-f58p]'); if (!t) return; e.stopPropagation(); if ('f58' in t.dataset) return f58Dlg(); try { window.print(); } catch (x) { toast('Печать недоступна в этом окне — откройте демо в отдельной вкладке'); } }, true);
 
 /* ===== Демо-сценарий: от заявки до оплаты ===== */
 const SID = 20;
