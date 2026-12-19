@@ -668,6 +668,7 @@ html[data-v="2"] #view{padding-top:10px}
 .paper58 .kv td{border:1px solid #bbb;padding:5px 8px;vertical-align:top}.paper58 .kv td:nth-child(odd){color:#555;width:16%;background:#f6f6f6}
 .paper58 .tb58 th,.paper58 .tb58 td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}.paper58 .tb58 th{background:#f1f1f1;font-weight:600}.paper58 .tb58 .r{text-align:right;white-space:nowrap}
 .paper58 .tf58 td{border:1px solid #bbb;text-align:center;padding:3px 0;width:5.6%}.paper58 .tf58 td b{display:block;height:17px;font-size:12.5px}.paper58 .tf58 td span{display:block;font:500 10px var(--mono);color:#666;border-top:1px solid #ddd;padding-top:2px}.paper58 .tf58 td.sep{border:0;width:2%}
+.paper58 .ln{display:inline-block;border-bottom:1px solid #999;height:14px;vertical-align:-2px}.paper58 .r58{text-align:right;font-size:12px;margin:-6px 0 8px}.paper58 .mut{color:#777;font-size:10.5px}.paper58 .kv td:first-child{width:34%!important}.paper58 .vkl{margin-top:26px;padding-top:16px;border-top:1px dashed #bbb}@media print{.paper58 .vkl{page-break-before:always;border:0}}
 .paper58 .sg{display:flex;justify-content:space-between;gap:24px;margin-top:22px;font-size:12px}
 .dlg.f58>.ch{flex-wrap:nowrap;align-items:flex-start;gap:12px}.dlg.f58>.ch>div{min-width:0}.paper58 .tf58{table-layout:fixed}
 @media (max-width:700px){.paper58{padding:14px 10px;overflow-x:auto}.paper58 .h58{flex-direction:column;gap:6px}.paper58 .h58 .r{text-align:left}.paper58 .kv td{display:block;width:auto!important}.paper58 .tb58{font-size:10.5px}.paper58 .tb58 th,.paper58 .tb58 td{padding:4px 5px;word-break:break-word}.paper58 .tf58 td b{font-size:10px;height:14px}.paper58 .tf58 td span{font-size:8px}.paper58 .sg{flex-direction:column;gap:12px}}
@@ -2862,41 +2863,68 @@ const icdOf = dx => {
   const r = R.find(([re]) => re.test(dx)); return r ? r[1] : '';
 };
 const icdChip = dx => { const c = icdOf(dx); return c ? `<span class="icd" data-tip="${c} — ${icdName(c)}">${c}</span>` : ''; };
-const F58 = { fill: 'П', crown: 'К', gone: 'О', impl: 'И', 'impl today': 'И' };
-const f58code = c => c.startsWith('K02') ? 'С' : c === 'K04.0' ? 'Р' : /K04\.[45]/.test(c) ? 'Pt' : /K08\.[12]/.test(c) ? 'О' : '';
+const F58 = { fill: 'П', crown: 'K', gone: 'O', impl: 'И', 'impl today': 'И' };
+const f58code = c => c.startsWith('K02') ? 'C' : c === 'K04.0' ? 'P' : /K04\.[45]/.test(c) ? 'Pt' : /K08\.[12]/.test(c) ? 'O' : '';
 function f58Dlg() {
-  const C = withPays(ptCard(S.pt)), P = planGet(C), A = planAll(P), d = drBy(P.by), p = C.p, txt = s => String(s).replace(/<[^>]+>/g, '');
+  const C = withPays(ptCard(S.pt)), P = planGet(C), A = planAll(P), M = planSum(P), d = drBy(P.by), p = C.p, txt = s => String(s).replace(/<[^>]+>/g, ''), clean = s => txt(s).replace(/^[A-Z]\d\d\.\d\s*/, '');
   const st = {}; Object.entries(C.teeth || {}).forEach(([n, v]) => { st[n] = F58[v] || F58[v.split(' ')[0]] || ''; });
   A.filter(x => x.st !== 'done' && x.st !== 'today').forEach(x => { const k = f58code(icdOf(x.dx)); if (k) x.tt.forEach(t => { if (typeof t === 'number' && !st[t]) st[t] = k; }); });
   const row = L => L.map(n => n ? `<td><b>${st[n] || ''}</b><span>${n}</span></td>` : '<td class="sep"></td>').join('');
   const DX = []; A.forEach(x => { const c = icdOf(x.dx); if (!c) return; const key = c + '|' + x.tt.join(','); if (!DX.some(y => y.key === key)) DX.push({ key, c, dx: x.dx, tt: x.tt }); });
+  const codes = DX.map(x => x.c), first = A.find(x => x.dx && icdOf(x.dx) !== 'Z01.2'), kid = C.age < 18;
+  const side = n => { const q = Math.floor(n / 10); return [q <= 2 ? 'верхняя' : 'нижняя', q === 1 || q === 4 ? 'правая' : 'левая']; };
+  const TS = Object.entries(st).filter(([, v]) => v).map(([n, v]) => [+n, v]).sort((a, b) => a[0] - b[0]);
+  const bite = codes.includes('K07.2') ? 'глубокий (аномалия соотношения зубных дуг)' : codes.includes('K07.3') ? 'ортогнатический, скученность зубов во фронтальном отделе' : 'ортогнатический';
+  const muc = codes.includes('K05.1') ? 'гиперемия и кровоточивость десневого края, отёка нет; слизистая щёк, нёба без изменений' : codes.includes('K08.2') ? 'слизистая бледно-розовая; атрофия альвеолярного отростка в области отсутствующих зубов' : 'слизистая оболочка бледно-розовая, влажная, без патологических изменений; десны без воспаления';
+  const xr = /КТ|снимок/i.test(JSON.stringify(C.visits) + JSON.stringify(A.map(x => x.sv))) ? 'КТ / прицельные снимки — приложены в электронной карте' : 'по показаниям — прицельный снимок';
+  const done = A.filter(x => x.st === 'done' || x.st === 'today'), left = A.filter(x => x.st === 'sched' || x.st === 'todo');
+  const blank = w => `<span class="ln" style="min-width:${w}px"></span>`;
   const no = 'К-' + String(p.id).padStart(5, '0');
   $('#npop').classList.remove('on');
   $('#modal').innerHTML = `<div class="dlg f58" role="dialog" aria-label="Медицинская карта">
-    <div class="ch noprint" style="margin:0 0 12px"><div><h3>Медицинская карта · форма 058/у</h3><div class="sub">Заполнена из карточки, плана лечения и истории визитов · ${C.fio}</div></div><button class="ib" data-close>${ic('x', 16)}</button></div>
+    <div class="ch noprint" style="margin:0 0 12px"><div><h3>Медицинская карта · форма 058/у</h3><div class="sub">По приказу МЗ РК № ҚР ДСМ-175/2020, приложение 3 · заполнена из карточки, плана лечения и визитов · ${C.fio}</div></div><button class="ib" data-close>${ic('x', 16)}</button></div>
     <div class="paper58">
-      <div class="h58"><div><b>Dental</b><br>г. Алматы, ул. Абилкайыр-хана, 213<br>тел. +7 727 000 00 00</div><div class="r">Форма № 058/у<br><span>образец, сверить с приказом МЗ РК</span></div></div>
-      <h2>МЕДИЦИНСКАЯ КАРТА СТОМАТОЛОГИЧЕСКОГО ПАЦИЕНТА № ${no}</h2>
-      <table class="kv"><tr><td>Ф. И. О.</td><td><b>${C.fio}</b></td><td>Дата рождения</td><td>${C.born} (${C.age} ${plural(C.age, 'год', 'года', 'лет')})</td></tr>
-        <tr><td>ИИН</td><td>${C.iin}</td><td>Телефон</td><td>${C.ph}</td></tr>
-        <tr><td>Адрес</td><td>________________________</td><td>Дата первичного обращения</td><td>${C.first && /\d/.test(C.first) ? C.first : P.made}</td></tr>
-        <tr><td>Лечащий врач</td><td>${C.doc}</td><td>Источник обращения</td><td>${txt(C.src || '—')}</td></tr></table>
-      <h4>1. Жалобы и анамнез</h4>
-      <p>Жалобы: ${txt(((A.find(x => x.dx && icdOf(x.dx) !== 'Z01.2') || {}).dx) || 'профилактический осмотр').replace(/^[A-Z]\d\d\.\d\s*/, '')}.<br>Перенесённые и сопутствующие заболевания, аллергия: ${txt(C.note[1])}</p>
-      <h4>2. Зубная формула (объективный осмотр)</h4>
+      <div class="h58"><div><b>Dental</b><br>г. Алматы, ул. Абилкайыр-хана, 213<br>тел. +7 727 000 00 00</div><div class="r">Приложение 3 к приказу<br>№ ҚР ДСМ-175/2020 от 30.10.2020<br><b>Форма № 058/у</b></div></div>
+      <h2>Медицинская карта стоматологического пациента (включая санацию) № ${no}</h2>
+      <p class="r58">Дата: ${/\d/.test(C.first || '') ? C.first : P.made}</p>
+      <table class="kv">
+        <tr><td>1. Индивидуальный идентификационный номер</td><td colspan="3">${C.iin}</td></tr>
+        <tr><td>2. Фамилия, имя, отчество (при его наличии)</td><td colspan="3"><b>${C.fio}</b></td></tr>
+        <tr><td>3. Дата рождения</td><td>${C.born}</td><td>4. Пол</td><td>мужской / женский</td></tr>
+        <tr><td>5. Возраст</td><td>${C.age} ${plural(C.age, 'год', 'года', 'лет')}</td><td>6. Национальность</td><td>${blank(90)}</td></tr>
+        <tr><td>7. Житель</td><td>города / села</td><td>Телефон</td><td>${C.ph}</td></tr>
+        <tr><td>8. Адрес проживания</td><td colspan="3">${blank(260)}</td></tr>
+        <tr><td>9. Место работы / учёбы / детского учреждения</td><td colspan="3">${blank(160)} Должность ${blank(70)} Образование ${blank(70)}</td></tr>
+        <tr><td>10. Страховая компания, № полиса</td><td colspan="3">${blank(200)}</td></tr></table>
+      <h4>11. Диагноз</h4>
+      <table class="tb58"><tr><th>Код МКБ-10</th><th>Наименование</th><th>Зуб</th><th>Клиническое описание</th></tr>
+        ${DX.map(x => `<tr><td><b>${x.c}</b></td><td>${icdName(x.c)}</td><td>${x.tt.filter(t => typeof t === 'number').join(', ') || '—'}</td><td>${clean(x.dx)}</td></tr>`).join('') || '<tr><td colspan="4">—</td></tr>'}</table>
+      <h4>12. Жалобы</h4><p>${first ? clean(first.dx) : 'жалоб нет, профилактический осмотр'}.</p>
+      <h4>13. Перенесённые и сопутствующие заболевания</h4><p>${txt(C.note[1])}</p>
+      <h4>14. Развитие настоящего заболевания</h4><p>${first ? `Со слов пациента — ${clean(first.dx).toLowerCase()}. Обратился(ась) в клинику ${/\d/.test(C.first || '') ? C.first : P.made}${p.src ? ', источник обращения: ' + txt(p.src) : ''}.` : 'Плановый профилактический осмотр.'}</p>
+      <h4>15. Данные объективного исследования, внешний осмотр</h4>
+      <p>Конфигурация лица не изменена, кожные покровы обычной окраски, регионарные лимфоузлы не увеличены. Осмотр полости рта, состояние зубов:</p>
       <table class="tf58"><tr>${row([18, 17, 16, 15, 14, 13, 12, 11, 0, 21, 22, 23, 24, 25, 26, 27, 28])}</tr><tr>${row([48, 47, 46, 45, 44, 43, 42, 41, 0, 31, 32, 33, 34, 35, 36, 37, 38])}</tr></table>
-      <p class="leg">Обозначения: О — отсутствует, С — кариес, Р — пульпит, Pt — периодонтит, П — пломба, К — коронка, И — имплантат.</p>
-      <h4>3. Диагноз (МКБ-10)</h4>
-      <table class="tb58"><tr><th>Код</th><th>Наименование по МКБ-10</th><th>Зуб</th><th>Клиническое описание</th></tr>
-        ${DX.map(x => `<tr><td><b>${x.c}</b></td><td>${icdName(x.c)}</td><td>${x.tt.filter(t => typeof t === 'number').join(', ') || '—'}</td><td>${txt(x.dx).replace(/^[A-Z]\d\d\.\d\s*/, '')}</td></tr>`).join('') || '<tr><td colspan="4">—</td></tr>'}</table>
-      <h4>4. План лечения</h4>
-      <table class="tb58"><tr><th>Этап</th><th>Зуб</th><th>Лечение</th><th>Срок</th><th>Стоимость</th></tr>
-        ${P.stages.map((s, si) => s.items.map((x, i) => `<tr><td>${i ? '' : si + 1 + '. ' + s.n}</td><td>${x.tt.join(', ') || '—'}</td><td>${x.sv}</td><td>${x.st === 'done' || x.st === 'today' ? 'выполнено' : x.date}</td><td class="r">${x.price ? tg(x.price) : '—'}</td></tr>`).join('')).join('')}</table>
-      <p>План согласован: ${P.ok.toLowerCase().startsWith('согласован') ? 'да, ' + P.ok.replace(/^Согласован с пациентом\s*/, '') : 'нет (предварительный)'}. Итого по плану: ${tg(planSum(P).tot)}.</p>
-      <h4>5. Дневник лечения</h4>
-      <table class="tb58"><tr><th>Дата</th><th>Зуб / услуга</th><th>Проведено</th><th>Врач</th></tr>
-        ${C.visits.map(v => `<tr><td>${v.dt}</td><td>${v.t}</td><td>${(v.p || []).join(', ')}</td><td>${drBy(v.d).n}</td></tr>`).join('') || '<tr><td colspan="4">Визитов пока не было</td></tr>'}</table>
-      <div class="sg"><div>Информированное добровольное согласие на медицинское вмешательство получено.<br>Подпись пациента ______________</div><div>Врач: ${d.n}<br>Подпись ______________ Дата 17.12.2026</div></div>
+      ${TS.length ? `<table class="tb58" style="margin-top:8px"><tr><th>Челюсть</th><th>Сторона</th><th>Зуб</th><th>Состояние</th></tr>${TS.map(([n, v]) => { const [j, s] = side(n); return `<tr><td>${j}</td><td>${s}</td><td>${n}</td><td><b>${v}</b></td></tr>`; }).join('')}</table>` : ''}
+      <p class="leg">Состояние: O — отсутствует, R — корень, C — кариес, P — пульпит, Pt — периодонтит, П — пломба, K — коронка, И — искусственный зуб / имплантат.</p>
+      <h4>16. Прикус</h4><p>${bite}.</p>
+      <h4>17. Состояние слизистой оболочки полости рта, десен, альвеолярных отростков и нёба</h4><p>${muc}.</p>
+      <h4>18. Данные рентгеновских, лабораторных исследований</h4><p>${xr}.</p>
+      <h4>19. Дневниковые записи</h4>
+      <table class="tb58"><tr><th>Дата</th><th>Текст записи</th><th>Диагноз</th><th>ФИО врача, идентификатор</th></tr>
+        ${C.visits.map(v => { const dx = A.find(x => x.dx && (v.t || '').split(/[ ,]/).some(w => w.length > 3 && (x.sv + ' ' + x.tt.join(' ')).includes(w))); return `<tr><td>${v.dt}</td><td>${v.t}: ${(v.p || []).join(', ')}</td><td>${dx ? icdOf(dx.dx) || '—' : '—'}</td><td>${drBy(v.d).n}<br><span class="mut">ID ${DR.indexOf(drBy(v.d)) + 101}</span></td></tr>`; }).join('') || '<tr><td colspan="4">Записей пока нет</td></tr>'}</table>
+      <h4>20. План обследования, лечения</h4>
+      <table class="tb58"><tr><th>Этап</th><th>Зуб</th><th>Наименование услуги</th><th>Лекарственные средства</th><th>Срок</th></tr>
+        ${P.stages.map((s, si) => s.items.map((x, i) => `<tr><td>${i ? '' : si + 1 + '. ' + s.n}</td><td>${x.tt.join(', ') || '—'}</td><td>${x.sv}</td><td>${/Имплант|Удален|Синус|кариес|Пульпит|канал|молочн/i.test(x.sv) ? 'анестетик (артикаин 4%)' : '—'}</td><td>${x.st === 'done' || x.st === 'today' ? 'выполнено' : x.date}</td></tr>`).join('')).join('')}</table>
+      <h4>21. Результаты лечения (эпикриз)</h4>
+      <p>${done.length ? `Выполнено: ${done.map(x => x.sv.split(',')[0] + (x.tt.length && typeof x.tt[0] === 'number' ? ' (' + x.tt.join(', ') + ')' : '')).join('; ')}.` : 'Лечение не начато.'} ${left.length ? `Продолжение лечения: ${left.map(x => x.sv.split(',')[0]).slice(0, 3).join('; ')}${left.length > 3 ? ' и др.' : ''}.` : 'Санация завершена.'}</p>
+      <h4>22. Рекомендации</h4>
+      <p>Гигиена полости рта дважды в день, ирригатор и флосс; профилактический осмотр и профгигиена через 6 месяцев.${left[0] ? ` Явиться: ${left[0].sv.split(',')[0].toLowerCase()} — ${left[0].date}.` : ''}</p>
+      <div class="sg"><div>Лечащий врач: ${d.n}<br>Подпись ______________</div><div>Заведующий отделением: ______________<br>Подпись ______________</div></div>
+      ${kid ? `<div class="vkl"><h4 style="text-align:center">Вкладной лист к медицинской карте стоматологического пациента<br>План обследования ребёнка на стоматологическом приёме</h4>
+        <table class="tb58"><tr><th style="width:42%">I. Внешний осмотр</th><th>Результат</th></tr>${['Осанка', 'Лицо', 'Вредные привычки'].map((t, i) => `<tr><td>${i + 1}. ${t}</td><td>${['правильная', 'симметричное', 'не выявлены'][i]}</td></tr>`).join('')}
+        <tr><th>II. Изучение функций</th><th></th></tr>${['Дыхание', 'Жевание', 'Глотание', 'Речь', 'Смыкание губ'].map((t, i) => `<tr><td>${i + 1}. ${t}</td><td>${['носовое', 'двустороннее', 'соматическое', 'без нарушений', 'полное'][i]}</td></tr>`).join('')}
+        <tr><th>III. Стоматологический статус</th><th></th></tr>${['Регионарные лимфоузлы', 'Приротовая область', 'Преддверие полости рта', 'Уздечка губы', 'Уздечка языка', 'Слизистая полости рта', 'Десневой край', 'Язык', 'Форма зубного ряда', 'Состояние челюстей', 'Соотношение челюстей', 'Аномальное положение зубов', 'Прорезывание зубов', 'Состояние тканей зуба, цвет', 'Форма зуба', 'Некариозные поражения', 'Очаги деминерализации', 'Интенсивность кариеса (КП, КПУ)', 'Гигиеническое состояние полости рта — ГИ', 'Стоматологическая группа здоровья', 'Стоматологическая диспансерная группа'].map((t, i) => `<tr><td>${i + 1}. ${t}</td><td>${blank(120)}</td></tr>`).join('')}</table></div>` : ''}
     </div>
     <div class="ft noprint"><button class="btn" data-close>Закрыть</button><button class="btn pr" data-f58p>${ic('down', 15)} Печать / сохранить в PDF</button></div></div>`;
   $('#modal').hidden = false;
